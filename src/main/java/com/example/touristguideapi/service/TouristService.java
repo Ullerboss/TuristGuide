@@ -18,16 +18,26 @@ public class TouristService {
         return repository.getAllAttractions();
     }
 
-    public TouristAttraction getAttractionFromName(String name) {
-        return repository.getAttractionFromName(name);
+    public TouristAttraction getAttractionFromName(String attractionName) {
+        return repository.getAttractionFromName(attractionName);
     }
 
-
-    public void addAttraction(TouristAttraction touristAttraction) {
+    public TouristAttraction addAttraction(TouristAttraction touristAttraction) {
         return repository.addAttraction(touristAttraction);
     }
 
-    public void editAttraction(){}
+    public TouristAttraction updateAttractionName(TouristAttraction attraction, String newName) {
+        attraction.setName(newName);
+        return attraction;
+    }
 
-    public void removeAttraction(){}
+    public TouristAttraction updateAttractionDescription(TouristAttraction attraction, String newDescription) {
+        attraction.setDescription(newDescription);
+        return attraction;
+    }
+
+    public TouristAttraction deleteAttraction(TouristAttraction attraction) {
+        repository.deleteAttraction(attraction);
+        return attraction;
+    }
 }

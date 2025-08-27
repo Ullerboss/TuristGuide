@@ -21,24 +21,22 @@ public class TouristRepository {
         return attractions;
     }
 
-    public TouristAttraction getAttractionFromName(String name) {
+    public TouristAttraction getAttractionFromName(String attractionName) {
         for (TouristAttraction attraction : attractions) {
-            if (attraction.getName().equalsIgnoreCase(name)) {
+            if (attraction.getName().equalsIgnoreCase(attractionName)) {
                 return attraction;
             }
         }
         return null;
     }
 
-    public void addAttraction(TouristAttraction touristAttraction) {
-        attractions.add(new TouristAttraction(touristAttraction.getName(), touristAttraction.getDescription()));
+    public TouristAttraction addAttraction(TouristAttraction touristAttraction) {
+        attractions.add(touristAttraction);
+        return touristAttraction;
     }
 
-    public void editAttraction() {
-
-    }
-
-    public void removeAttraction() {
-
+    public TouristAttraction deleteAttraction(TouristAttraction touristAttraction) {
+        attractions.remove(touristAttraction);
+        return touristAttraction;
     }
 }

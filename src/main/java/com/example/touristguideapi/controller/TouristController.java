@@ -5,9 +5,7 @@ import com.example.touristguideapi.service.TouristService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -35,5 +33,30 @@ public class TouristController {
         return new ResponseEntity<>(attraction, HttpStatus.OK);
     }
 
+    @PostMapping("add")
+    public ResponseEntity<TouristAttraction> addAttraction(@RequestBody TouristAttraction touristAttraction) {
+        service.addAttraction(touristAttraction);
+        return new ResponseEntity<>(touristAttraction, HttpStatus.CREATED);
+    }
 
+    @PostMapping("updateName/{attractionName}")
+    public ResponseEntity<TouristAttraction> updateAttractionName(@PathVariable String attractionName, @RequestBody String newName){
+        TouristAttraction attraction = service.getAttractionFromName(attractionName);
+        service.updateAttractionName(attraction, newName);
+        return new ResponseEntity<>(attraction, HttpStatus.OK);
+    }
+
+    @PostMapping("updateDescription/{attractionName}")
+    public ResponseEntity<TouristAttraction> updateAttractionDescription(@PathVariable String attractionName, @RequestBody String newDescription){
+        TouristAttraction attraction = service.getAttractionFromName(attractionName);
+        service.updateAttractionDescription(attraction, newDescription);
+        return new ResponseEntity<>(attraction, HttpStatus.OK);
+    }
+
+    @PostMapping("delete/{attractionName}")
+    public ResponseEntity<TouristAttraction> deleteAttraction(@PathVariable String attractionName) {
+        TouristAttraction attraction = service.getAttractionFromName(attractionName);
+        service.deleteAttraction(attraction);
+        return new ResponseEntity<>(attraction, HttpStatus.OK);
+    }
 }
