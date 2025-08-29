@@ -15,6 +15,7 @@ public class TouristRepository {
         attractions.add(new TouristAttraction("Tivoli","Forlystelsespark"));
         attractions.add(new TouristAttraction("Den lille havfrue","Statue"));
         attractions.add(new TouristAttraction("Strøget","Shopping"));
+        attractions.add(new TouristAttraction("Nyhavn","Restauranter"));
     }
 
     public List<TouristAttraction> getAllAttractions() {
